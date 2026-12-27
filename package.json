@@ -1,6 +1,6 @@
 {
   "name": "@krishnadobhal/acp-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Start Claude Code, Codex or Antigravity from Node with one API: custom tools, flags, permissions, streaming and resume.",
   "license": "MIT",
   "repository": {
