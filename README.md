@@ -1,6 +1,6 @@
 # acp-kit
 
-Start Claude Code, Codex or Antigravity from Node with one API. Pass your own JavaScript tools, MCP servers, flags, permissions and settings, and read one event stream whichever agent runs underneath.
+Start Claude Code, Codex or Antigravity from Node with one API. Pass your tools, MCP servers, flags, permissions and settings, and read one event stream whichever agent runs underneath.
 
 Requires Node 22 or newer (ESM only).
 
@@ -52,7 +52,7 @@ The `examples/` folder in the repository has a small program for most of the fea
 
 ## Tools and `needsApproval`
 
-Define JavaScript tools with `tool()` and Zod object schemas. They run inside your Node process.
+Define JavaScript tools with `tool()` and Zod object schemas. They run inside your Node process. The `run` handler can return a value or a promise. `acp-kit` awaits the result before sending it to the agent.
 
 ```ts
 import { createKit, tool } from "@krishnadobhal/acp-kit"
@@ -62,7 +62,7 @@ const weather = tool({
   name: "get_weather",
   description: "Current weather for a city",
   input: z.object({ city: z.string() }),
-  run: ({ city }) => `Sunny in ${city}`,
+  run: async ({ city }) => `Sunny in ${city}`,
 })
 
 const deploy = tool({

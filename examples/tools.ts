@@ -7,7 +7,7 @@ const weather = tool({
   name: "get_weather",
   description: "Returns the current weather for a city",
   input: z.object({ city: z.string() }),
-  run: ({ city }) => `Sunny in ${city}`,
+  run: async ({ city }) => `Sunny in ${city}`,
 })
 
 const deploy = tool({
