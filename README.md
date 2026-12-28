@@ -1,8 +1,34 @@
 # acp-kit
 
-Start Claude Code, Codex or Antigravity from Node with one API. Pass your tools, MCP servers, flags, permissions and settings, and read one event stream whichever agent runs underneath.
+Switch between Claude Code, Codex and Antigravity by changing one line.
 
-Requires Node 22 or newer (ESM only).
+```ts
+import { start } from "@krishnadobhal/acp-kit"
+
+const session = await start({
+  agent: "codex", // or "claude", "antigravity"
+  cwd: "./my-app",
+  onQuestion: "decline",
+})
+
+const { text } = await session.send("Summarize this project.").result
+console.log(text)
+await session.close()
+```
+
+You write your tools, permission rules and event handling once:
+
+- **Your own tools:** plain JavaScript functions with Zod schemas, run in your Node process.
+- **One event stream:** the same events whichever agent is running.
+- **One permission callback:** approve or deny what the agent asks to do.
+- **Sessions:** resume, steer a running turn or cancel it.
+- **Usage and cost:** token counts for all three. Claude reports cost; Codex and Antigravity costs are estimates you opt into.
+
+Requires Node 22 or newer (ESM only), plus the CLI for each agent you use.
+
+## When to use the official SDKs instead
+
+If you only need one agent, use its own SDK. You get new features sooner and have one less layer to debug. acp-kit is for when you need more than one, or want to let your users choose.
 
 ## Install
 
